@@ -1,8 +1,8 @@
 from fastapi import FastAPI, HTTPException, status, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
 
-from search_lib.local_data_bank import searchForThisFile
-from search_lib.rcsb_global_search import download_pdb
+# from search_lib.local_data_bank import searchForThisFile
+# from search_lib.rcsb_global_search import download_pdb
 
 from ml_lib.ml_helper import classificationWrapper
 
@@ -11,7 +11,7 @@ import base64
 from pydantic import ValidationError
 
 from schema import UserQuery
-from firebase_helper.firebase_helper import createEntryRelations
+# from firebase_helper.firebase_helper import createEntryRelations
 
 app = FastAPI()
 
@@ -31,28 +31,35 @@ app.add_middleware(
 MURZYME_OUTPUT_MAPPING = {0: "Non-Murzyme", 1: "Murzyme"}
 
 
-@app.get("/get_all_pdb_details_from_local_bank/")
-def getAllPDBDetailsLocally():
-    return {"similar-chunks": searchForThisFile("")}
+# @app.get("/get_all_pdb_details_from_local_bank/")
+# def getAllPDBDetailsLocally():
+#     return {"similar-chunks": searchForThisFile("")}
 
 
-@app.get("/get_pdb_details_from_local_bank/{search_kwd}")
-def getPDBDetailsLocally(search_kwd: str):
-    return {"similar-chunks": searchForThisFile(search_kwd)}
+# @app.get("/get_pdb_details_from_local_bank/{search_kwd}")
+# def getPDBDetailsLocally(search_kwd: str):
+#     return {"similar-chunks": searchForThisFile(search_kwd)}
 
-@app.get("/get_pdb_details_from_rcsb/{pdb_id}")
-def getPDBDetailsGlobally(pdb_id: str):
-    file_content = download_pdb(pdb_id)
-    if file_content == False:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="No such id exists")
-    return {"file-content": file_content}
+# @app.get("/get_pdb_details_from_rcsb/{pdb_id}")
+# def getPDBDetailsGlobally(pdb_id: str):
+#     file_content = download_pdb(pdb_id)
+#     if file_content == False:
+#         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="No such id exists")
+#     return {"file-content": file_content}
 
 
-@app.get("/get_pdb_file_content/{file_path}")
-def getFileContent(file_path: str):
-    "%2F is a replacement for %2F"
-    with open(file_path.replace("%2F", "/"), 'rb') as jammer:
-        return base64.b64encode(jammer.read()).decode("utf-8") # encoded info
+# @app.get("/get_pdb_file_content/{file_path}")
+# def getFileContent(file_path: str):
+#     "%2F is a replacement for %2F"
+#     with open(file_path.replace("%2F", "/"), 'rb') as jammer:
+#         return base64.b64encode(jammer.read()).decode("utf-8") # encoded info
+
+
+@app.get("/health-check")
+def health_check():
+   return {"status": "ok", "message": "API is running smoothly!"}
+   
+
 
 
 @app.post("/upload")
@@ -93,21 +100,21 @@ def upload_file(file: UploadFile = File(...)):
     return {"error": f"Error uploading file: {str(e)}"}
 
 
-@app.post("/store_query")
-def storeUserQuery(request: UserQuery):
-    try:
-        # inserting the data into DB here
-        createEntryRelations(
-            name = request.name,
-            email = request.email,
-            message = request.message,
-            phone = request.phone,
-            subject = request.subject
-        )
+# @app.post("/store_query")
+# def storeUserQuery(request: UserQuery):
+#     try:
+#         # inserting the data into DB here
+#         createEntryRelations(
+#             name = request.name,
+#             email = request.email,
+#             message = request.message,
+#             phone = request.phone,
+#             subject = request.subject
+#         )
 
-        return {"message": "Uploaded the datapoint successfully!!!"}
-    except:
-        raise HTTPException(
-            status_code=status.HTTP_406_NOT_ACCEPTABLE, 
-            detail="Something went wrong, try again with a proper input"
-            )  # Unprocessable Entity
+#         return {"message": "Uploaded the datapoint successfully!!!"}
+#     except:
+#         raise HTTPException(
+#             status_code=status.HTTP_406_NOT_ACCEPTABLE, 
+#             detail="Something went wrong, try again with a proper input"
+#             )  # Unprocessable Entity
