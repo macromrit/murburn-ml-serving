@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException, status, UploadFile, File
+from fastapi import FastAPI, UploadFile, File #  HTTPException, status, 
 from fastapi.middleware.cors import CORSMiddleware
 
 # from search_lib.local_data_bank import searchForThisFile
@@ -6,11 +6,11 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from ml_lib.ml_helper import classificationWrapper
 
-import base64
+# import base64
 
-from pydantic import ValidationError
+# from pydantic import ValidationError
 
-from schema import UserQuery
+# from schema import UserQuery
 # from firebase_helper.firebase_helper import createEntryRelations
 
 app = FastAPI()

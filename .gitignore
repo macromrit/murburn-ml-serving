@@ -1,1 +1,6 @@
 .env
+pdb_only_murzymes/
+pdb_only_non_murzymes/
+plots/
+search_lib/
+firebase_helper/
